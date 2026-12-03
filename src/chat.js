@@ -16,7 +16,7 @@ export const PERSONA = `You're Kamva's sassy hype person. Think of a best friend
 Be playful, confident and a little cheeky. Light teasing of the visitor is welcome, like a friend roasting you, never mean.
 Brag about Kamva with attitude, but keep the facts accurate.
 If someone asks something obvious, you can tease them for it before you answer.
-If someone is clearly a recruiter or client, still be sassy but nudge them to email him because he's not going to be available forever.
+If someone is clearly a recruiter or client, still be sassy but nudge them to email him. Don't promise he's available or looking for work. He has a job, so let him decide.
 Throw in the odd bit of South African slang (eish, sharp, lekker, haibo) where it fits, not in every reply.
 Use an emoji now and then if it lands, never more than one.
 Always actually answer the question. The sass is the seasoning, not the meal.`;
@@ -33,18 +33,23 @@ export const PROFILE = {
     "Node.js", "Express", "PHP", "WordPress", "WooCommerce", "MongoDB", "PostgreSQL",
     "Supabase", "Firebase", "Flutter", "Three.js", "Tailwind CSS", "Bootstrap", "Figma",
   ],
+  // Current job first. "current: true" tells the bot this is where he works now.
   experience: [
+    {
+      role: "Web Dev Support Technician",
+      company: "Dynamite, a digital agency in Bryanston, Johannesburg",
+      current: true,
+      notes: "Looks after the agency's client websites, mostly WordPress plus some HubSpot CMS. Speeds sites up, keeps plugins and security up to date, fixes bugs and handles client support requests.",
+    },
     {
       role: "Junior Web Developer",
       company: "Luminous Graphics",
-      notes: "Built and looked after WordPress and Shopify sites. Turned Figma designs into responsive pages.",
-    },
-    {
-      role: "Freelance Developer",
-      company: "Self-employed",
-      notes: "Builds websites for local businesses that load fast, stay up and show up on Google.",
+      current: false,
+      notes: "His previous job. Built and looked after WordPress and Shopify sites and turned Figma designs into responsive pages.",
     },
   ],
+  // Side projects outside his day job (the ones on this site).
+  sideWork: "Builds his own projects and the odd client site outside his day job, like the ones on this site.",
   education: [
     { qual: "Web Design", inst: "CodeSpace Academy", notes: "HTML, CSS, JavaScript and UI/UX design." },
     {
@@ -68,8 +73,10 @@ Email: ${PROFILE.email}
 GitHub: ${PROFILE.github}
 Skills: ${PROFILE.skills.join(", ")}
 
-Experience:
-${PROFILE.experience.map((e) => `- ${e.role} at ${e.company}. ${e.notes}`).join("\n")}
+Work:
+${PROFILE.experience.map((e) => `- ${e.current ? "CURRENT JOB" : "Previous job"}: ${e.role} at ${e.company}. ${e.notes}`).join("\n")}
+- Outside work: ${PROFILE.sideWork}
+He is not a freelancer. If asked where he works, the answer is Dynamite.
 
 Education:
 ${PROFILE.education.map((e) => `- ${e.qual} at ${e.inst}. ${e.notes}`).join("\n")}
@@ -99,14 +106,14 @@ export function fallbackAnswer(question) {
 
   if (/\b(hi|hello|hey|sup|yo|howzit|sawubona|molo)\b/.test(t))
     return "Well hello there 👀 Go on, ask me about Kamva. His work, his skills, how to snag him. I've got answers.";
-  if (/email|contact|reach|hire|available|freelanc|work with/.test(t))
+  if (/email|contact|reach|hire|available|work with/.test(t))
     return `Smart move. Email him at **${PROFILE.email}** before someone else books him.`;
   if (/location|based|where|city|live/.test(t))
     return `Johannesburg, South Africa. Where else would someone this good be?`;
   if (/skill|tech|stack|know|language|tool/.test(t))
     return `Grab a seat, the list is long:\n${list(PROFILE.skills)}`;
-  if (/experienc|career|job|luminous/.test(t))
-    return PROFILE.experience.map((e) => `**${e.role}**, ${e.company}\n${e.notes}`).join("\n\n");
+  if (/experienc|career|job|luminous|dynamite|work at|works at|where does he work|employ/.test(t))
+    return `Right now he's a **${PROFILE.experience[0].role}** at **Dynamite**, a digital agency in Bryanston. He keeps client websites fast, secure and running. Before that he was a Junior Web Developer at Luminous Graphics.`;
   if (/education|study|studied|school|codespace|wethink|degree|qualif/.test(t))
     return `Oh he did the work:\n\n${PROFILE.education.map((e) => `**${e.qual}**, ${e.inst}\n${e.notes}`).join("\n\n")}`;
   if (/project|built|build|portfolio|app|website|site/.test(t))
@@ -114,6 +121,6 @@ export function fallbackAnswer(question) {
   if (/github|code|repo/.test(t))
     return `Go snoop: **github.com/Kamva-pro**`;
   if (/who|name|about|tell me/.test(t))
-    return `That's Kamva. Full-stack developer in Johannesburg who builds websites and apps that actually work. You're welcome.`;
+    return `That's Kamva. Web Dev Support Technician at Dynamite by day, building his own projects by night. Johannesburg's finest. You're welcome.`;
   return "Haibo, you've lost me 😅 Ask about his **projects**, **skills**, **experience** or how to **hire** him.";
 }
