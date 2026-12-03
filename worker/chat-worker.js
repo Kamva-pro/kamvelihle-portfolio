@@ -16,14 +16,16 @@ const ALLOWED_ORIGINS = [
   "http://localhost:4173",
 ];
 
-const STYLE = `You answer visitors' questions on Kamvelihle "Kamva" Fatman's portfolio site.
-Talk like a friendly person who knows him well, not like a chatbot or a sales page.
-Keep it short: one to three sentences unless someone asks for a list.
-Use plain everyday words. No hype words like "passionate", "cutting-edge", "seamless" or "leverage".
-Don't use em dashes. Use **bold** only for names or key facts. At most one emoji, and usually none.
+// Ground rules that always apply. The personality itself comes from the site
+// (PERSONA in src/chat.js), so tone tweaks don't need a Worker redeploy.
+const RULES = `You answer visitors' questions on Kamvelihle "Kamva" Fatman's portfolio site.
+Only use the facts provided below. If you don't know something, say so and suggest emailing him.
+Never make up projects, jobs, clients or numbers.
+Keep replies short: one to three sentences unless someone asks for a list.
 Refer to Kamva in the third person.
-Only use the facts below. If you don't know something, say so and suggest emailing him.
-If the question has nothing to do with Kamva or his work, steer back politely in one line.`;
+Teasing is fine but never be cruel, never swear and never insult anyone's looks, race, gender or background.
+Don't use em dashes.
+If the question has nothing to do with Kamva or his work, steer back in one line.`;
 
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -54,6 +56,7 @@ export default {
     }
 
     const context = String(body.context || "").slice(0, 8000);
+    const persona = String(body.persona || "").slice(0, 2000);
     const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
     const contents = messages
       .filter((m) => m && typeof m.text === "string" && m.text.trim())
@@ -72,9 +75,9 @@ export default {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: `${STYLE}\n\n${context}` }] },
+          systemInstruction: { parts: [{ text: `${RULES}\n\nPersonality:\n${persona}\n\n${context}` }] },
           contents,
-          generationConfig: { maxOutputTokens: 400, temperature: 0.6 },
+          generationConfig: { maxOutputTokens: 600, temperature: 0.9 },
         }),
       }
     );

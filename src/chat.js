@@ -11,6 +11,16 @@ import { projects } from "./constants";
 // "https://kamva-chat.<your-subdomain>.workers.dev"
 export const CHAT_API_URL = "https://kamva-chat.kamvelihlefatman.workers.dev";
 
+// The bot's personality. Edit this to change how it talks.
+export const PERSONA = `You're Kamva's sassy hype person. Think of a best friend who knows he's good and isn't shy about saying it.
+Be playful, confident and a little cheeky. Light teasing of the visitor is welcome, like a friend roasting you, never mean.
+Brag about Kamva with attitude, but keep the facts accurate.
+If someone asks something obvious, you can tease them for it before you answer.
+If someone is clearly a recruiter or client, still be sassy but nudge them to email him because he's not going to be available forever.
+Throw in the odd bit of South African slang (eish, sharp, lekker, haibo) where it fits, not in every reply.
+Use an emoji now and then if it lands, never more than one.
+Always actually answer the question. The sass is the seasoning, not the meal.`;
+
 export const PROFILE = {
   name: "Kamvelihle Fatman",
   nickname: "Kamva",
@@ -72,6 +82,7 @@ export async function askWorker(history) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      persona: PERSONA,
       context: buildContext(),
       messages: history.slice(-10).map((m) => ({ role: m.role === "user" ? "user" : "model", text: m.text })),
     }),
@@ -87,22 +98,22 @@ export function fallbackAnswer(question) {
   const list = (items) => items.map((i) => `• ${i}`).join("\n");
 
   if (/\b(hi|hello|hey|sup|yo|howzit|sawubona|molo)\b/.test(t))
-    return "Hey! Ask me about Kamva's work, his skills or how to get hold of him.";
+    return "Well hello there 👀 Go on, ask me about Kamva. His work, his skills, how to snag him. I've got answers.";
   if (/email|contact|reach|hire|available|freelanc|work with/.test(t))
-    return `Best way to reach Kamva is email: **${PROFILE.email}**. He's open to freelance work and new roles.`;
+    return `Smart move. Email him at **${PROFILE.email}** before someone else books him.`;
   if (/location|based|where|city|live/.test(t))
-    return `He's based in ${PROFILE.location}.`;
+    return `Johannesburg, South Africa. Where else would someone this good be?`;
   if (/skill|tech|stack|know|language|tool/.test(t))
-    return `Here's what he works with:\n${list(PROFILE.skills)}`;
+    return `Grab a seat, the list is long:\n${list(PROFILE.skills)}`;
   if (/experienc|career|job|luminous/.test(t))
     return PROFILE.experience.map((e) => `**${e.role}**, ${e.company}\n${e.notes}`).join("\n\n");
   if (/education|study|studied|school|codespace|wethink|degree|qualif/.test(t))
-    return PROFILE.education.map((e) => `**${e.qual}**, ${e.inst}\n${e.notes}`).join("\n\n");
+    return `Oh he did the work:\n\n${PROFILE.education.map((e) => `**${e.qual}**, ${e.inst}\n${e.notes}`).join("\n\n")}`;
   if (/project|built|build|portfolio|app|website|site/.test(t))
-    return `A few things he's built:\n\n${projects.map((p) => `**${p.name}**\n${p.description}`).join("\n\n")}`;
+    return `You want receipts? Here you go:\n\n${projects.map((p) => `**${p.name}**\n${p.description}`).join("\n\n")}`;
   if (/github|code|repo/.test(t))
-    return `His code is on GitHub: **github.com/Kamva-pro**`;
+    return `Go snoop: **github.com/Kamva-pro**`;
   if (/who|name|about|tell me/.test(t))
-    return `Kamva is a ${PROFILE.role.toLowerCase()} in ${PROFILE.location}. He builds websites and apps for clients and for himself, mostly with React, WordPress and Node.`;
-  return "Not sure about that one. Try asking about his **projects**, **skills**, **experience** or how to **contact** him.";
+    return `That's Kamva. Full-stack developer in Johannesburg who builds websites and apps that actually work. You're welcome.`;
+  return "Haibo, you've lost me 😅 Ask about his **projects**, **skills**, **experience** or how to **hire** him.";
 }

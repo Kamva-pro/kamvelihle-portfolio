@@ -13,9 +13,9 @@ const NAV_SECTIONS = [
 ];
 
 const WELCOME = [
-  { id: 1, text: "Hey 👋 Welcome to Kamva's portfolio." },
-  { id: 2, text: "Ask me about his work, his skills or how to reach him." },
-  { id: 3, text: "Or use the buttons above to look around." },
+  { id: 1, text: "Oh hey 👋 You found Kamva's portfolio. Good taste." },
+  { id: 2, text: "I'm his assistant. Ask me anything about him and I'll spill." },
+  { id: 3, text: "Or click around up there if you're the quiet type." },
 ];
 
 // ─────────────────────────────────────────────
