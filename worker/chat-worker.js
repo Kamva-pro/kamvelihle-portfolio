@@ -6,7 +6,7 @@
 // 2. Edit code, paste this whole file, Deploy.
 // 3. Settings > Variables and Secrets > Add:
 //      GEMINI_API_KEY  (type: Secret)  your key from aistudio.google.com/apikey
-//      GEMINI_MODEL    (type: Text, optional)  defaults to gemini-3.5-flash
+//      GEMINI_MODEL    (type: Text, optional)  defaults to gemini-3.5-flash-lite
 // 4. Copy the Worker URL (https://kamva-chat.<you>.workers.dev) into
 //    CHAT_API_URL in src/chat.js.
 
@@ -65,7 +65,7 @@ export default {
       return new Response(JSON.stringify({ error: "No question" }), { status: 400, headers });
     }
 
-    const model = env.GEMINI_MODEL || "gemini-3.5-flash";
+    const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
