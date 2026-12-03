@@ -9,7 +9,7 @@ import { projects } from "./constants";
 
 // Paste the Worker URL here once it is deployed, e.g.
 // "https://kamva-chat.<your-subdomain>.workers.dev"
-export const CHAT_API_URL = "";
+export const CHAT_API_URL = "https://kamva-chat.kamvelihlefatman.workers.dev";
 
 export const PROFILE = {
   name: "Kamvelihle Fatman",
