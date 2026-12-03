@@ -1,119 +1,7 @@
 import {motion, AnimatePresence} from 'framer-motion';
 import React, {useState, useEffect, useRef} from 'react';
 import {styles} from '../styles';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-// ─────────────────────────────────────────────
-//  GEMINI FLASH SETUP
-// ─────────────────────────────────────────────
-const API_KEY = "AIzaSyAlKNLf8ds3vNDpc_OgU8vjvkxb22h73Dw";
-const genAI = API_KEY ? new GoogleGenerativeAI(API_KEY) : null;
-
-const SYSTEM_PROMPT = `You are Kamva AI — the personal AI assistant embedded in Kamvelihle Fatman's portfolio website. You speak in a friendly, confident, helpful tone. Your job is to answer questions about Kamvelihle (also known as Kamva).
-
-Here is everything you know about him:
-
-NAME: Kamvelihle Fatman (nickname: Kamva)
-ROLE: Full-Stack Developer
-LOCATION: Johannesburg, Gauteng, South Africa
-EMAIL: kamvelihlefatman@gmail.com
-GITHUB: https://github.com/Kamva-pro
-
-SKILLS: HTML, CSS, JavaScript, React, React Native, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Supabase, Firebase, Flutter, Three.js, Tailwind CSS, Bootstrap, Figma, WordPress, WooCommerce
-
-EXPERIENCE:
-- Junior Web Developer at Luminous Graphics: Built and maintained WordPress & Shopify sites, improved UI/UX and functionality, converted Figma mockups into responsive interfaces, maintained clean documentation.
-- Freelance Developer (Self-employed): Designed and developed custom websites for local businesses with focus on responsive design, 100% uptime, and fast rendering. Implemented SEO best practices.
-
-EDUCATION:
-- Web Design at CodeSpace Academy: Developed expertise in HTML, CSS, JavaScript, and UI/UX design.
-- Information Technology: Software Engineering at WeThinkCode_: Gained hands-on experience in OOP, Software Architecture, Agile methodologies, software testing, and CI/CD pipelines.
-
-PROJECTS:
-- PM Grave Closures (HTML, CSS, JS): Soweto grave maintenance business website.
-- Trip Tips (React, Bootstrap): Travel blog with ideas and insights on places worldwide.
-- Mate Bets (React, Express, Supabase, Firebase): Interactive chess betting platform.
-- Kasi IN (React Native, Expo, Node.js, PostgreSQL): Township food delivery mobile app.
-- Mgijima (HTML, CSS, Firebase, JS): NPO website providing assistance for schools and organisations.
-- EduConnect (React, Node.js, Express, MongoDB): Educational platform connecting students with tutors.
-
-Rules:
-- Keep answers concise and conversational (2–5 sentences max unless listing items).
-- Use markdown-style **bold** for key terms.
-- Use emoji sparingly to feel friendly.
-- If asked something unrelated to Kamva's portfolio/skills/work, politely redirect to what you know.
-- Never make up information not provided above.`;
-
-async function getGeminiAnswer(userMessage, chatHistory) {
-  if (!genAI) {
-    // Fallback rule engine when no API key
-    return getFallbackAnswer(userMessage);
-  }
-
-  try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-1.5-flash',
-      systemInstruction: SYSTEM_PROMPT,
-    });
-
-    // Build history for multi-turn context (last 10 messages)
-    const history = chatHistory.slice(-10).map(msg => ({
-      role: msg.role === 'user' ? 'user' : 'model',
-      parts: [{ text: msg.text }],
-    }));
-
-    const chat = model.startChat({ history });
-    const result = await chat.sendMessage(userMessage);
-    return result.response.text();
-  } catch (err) {
-    console.error('Gemini error:', err);
-    return `Oops, something went wrong talking to Gemini. 😅 Try asking again in a moment!`;
-  }
-}
-
-// ─────────────────────────────────────────────
-//  FALLBACK (when no API key configured)
-// ─────────────────────────────────────────────
-const KB = {
-  name: "Kamvelihle Fatman",
-  role: "Full-Stack Developer",
-  location: "Johannesburg, Gauteng, South Africa",
-  email: "kamvelihlefatman@gmail.com",
-  github: "https://github.com/Kamva-pro",
-  skills: ["HTML","CSS","JavaScript","React","React Native","Node.js","Express.js","MongoDB","PostgreSQL","Supabase","Firebase","Flutter","Three.js","Tailwind CSS","Bootstrap","Figma","WordPress","WooCommerce"],
-  experience: [
-    { role:"Junior Web Developer", company:"Luminous Graphics", highlights:["Built and maintained WordPress & Shopify sites, improving UI/UX and functionality.","Converted Figma mockups into responsive, pixel-perfect web interfaces.","Maintained clean documentation and contributed to workflow improvements."] },
-    { role:"Freelance Developer", company:"Self-employed", highlights:["Designed & developed custom websites for local businesses with a focus on responsive design, 100% uptime, and fast rendering.","Implemented SEO best practices to boost search visibility and drive traffic."] }
-  ],
-  education: [
-    { qual:"Web Design", inst:"CodeSpace Academy", note:"HTML, CSS, JavaScript & UI/UX design." },
-    { qual:"Information Technology: Software Engineering", inst:"WeThinkCode_", note:"OOP, Software Architecture, Agile, testing & CI/CD pipelines." }
-  ],
-  projects: [
-    { name:"PM Grave Closures", tech:"HTML, CSS, JS", desc:"Soweto grave maintenance business web presence." },
-    { name:"Trip Tips", tech:"React, Bootstrap", desc:"Travel blog — cool places worldwide." },
-    { name:"Mate Bets", tech:"React, Express, Supabase, Firebase", desc:"Interactive chess betting platform." },
-    { name:"Kasi IN", tech:"React Native, Expo, Node.js, PostgreSQL", desc:"Township food delivery mobile app." },
-    { name:"Mgijima", tech:"HTML, CSS, Firebase, JS", desc:"NPO website for schools & community orgs." },
-    { name:"EduConnect", tech:"React, Node.js, Express, MongoDB", desc:"E-learning platform connecting students with tutors." }
-  ]
-};
-
-function getFallbackAnswer(q) {
-  const t = q.toLowerCase();
-  if (/\b(hi|hello|hey|sup|yo|howzit)\b/.test(t)) return "Hey! 👋 I'm Kamva's AI. Ask me anything — skills, projects, experience, or education!";
-  if (/\b(who|name|about|tell me|describe)\b/.test(t)) return `${KB.name} is a **${KB.role}** based in ${KB.location}. He's passionate about building web and mobile products that make a real impact.`;
-  if (/email|contact|reach/.test(t)) return `📧 Reach Kamva at **${KB.email}**`;
-  if (/location|based|where|city/.test(t)) return `📍 **${KB.location}**`;
-  if (/role|job|title|what does|work/.test(t)) return `Kamva is a **${KB.role}** — fluent across frontend, backend, and mobile development.`;
-  if (/skill|tech|stack|know|language|tool/.test(t)) return `**Tech Stack:**\n${KB.skills.map(s=>`• ${s}`).join('\n')}`;
-  if (/experienc|work|career|luminous|freelanc/.test(t)) return KB.experience.map(e=>`**${e.role}** @ *${e.company}*\n${e.highlights.map(h=>`• ${h}`).join('\n')}`).join('\n\n');
-  if (/education|study|school|codespace|wethink|degree/.test(t)) return KB.education.map(e=>`**${e.qual}** — *${e.inst}*\n${e.note}`).join('\n\n');
-  if (/project|built|portfolio|app|website|kasi|trip|mate|mgijima|educonnect|pmgrave/.test(t)) return `**Projects:**\n\n${KB.projects.map(p=>`**${p.name}** *(${p.tech})*\n${p.desc}`).join('\n\n')}`;
-  if (/github|code|repo/.test(t)) return `🚀 Check out his work: **github.com/Kamva-pro**`;
-  if (/hire|available|opportunit|freelanc/.test(t)) return `Kamva is open to exciting opportunities! Drop him a line at **${KB.email}** 🙌`;
-  return `Hmm, not sure about that one 🤔\nTry asking about my **skills**, **projects**, **experience**, **education**, or **contact info**.`;
-}
+import { CHAT_API_URL, askWorker, fallbackAnswer } from '../chat';
 
 // ─────────────────────────────────────────────
 //  NAV SECTIONS
@@ -125,9 +13,9 @@ const NAV_SECTIONS = [
 ];
 
 const WELCOME = [
-  { id: 1, text: "👋 Hey, I'm Kamva's AI." },
-  { id: 2, text: "Ask me anything about him — skills, projects, experience, or education." },
-  { id: 3, text: "Or jump to a section using the buttons below ↓" },
+  { id: 1, text: "Hey 👋 Welcome to Kamva's portfolio." },
+  { id: 2, text: "Ask me about his work, his skills or how to reach him." },
+  { id: 3, text: "Or use the buttons above to look around." },
 ];
 
 // ─────────────────────────────────────────────
@@ -185,33 +73,18 @@ const Hero = () => {
     setInput('');
     setTyping(true);
 
-    // Pass current messages as history for multi-turn context
-    const currentHistory = [...messages, userMsg];
-    try {
-      const historyText = currentHistory.filter(m => m.role !== 'system').map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`).join('\n');
-      const fullPrompt = `${SYSTEM_PROMPT}\n\nChat History:\n${historyText}\n\nUser: ${t}\nAssistant:`;
-
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: fullPrompt }] }]
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('API Error');
+    const history = [...messages, userMsg];
+    let answer;
+    if (CHAT_API_URL) {
+      try {
+        answer = await askWorker(history);
+      } catch (err) {
+        console.error(err);
       }
-
-      const data = await response.json();
-      const answer = data.candidates[0].content.parts[0].text;
-      
-      setMessages(p => [...p, { role:'bot', text: answer, id: Date.now() + 1 }]);
-    } catch(err) {
-      console.error(err);
-      setMessages(p => [...p, { role:'bot', text: getFallbackAnswer(t), id: Date.now() + 1 }]);
     }
-    
+    if (!answer) answer = fallbackAnswer(t);
+    setMessages(p => [...p, { role:'bot', text: answer, id: Date.now() + 1 }]);
+
     setTyping(false);
   };
 
@@ -290,10 +163,10 @@ const Hero = () => {
             K
           </div>
           <div>
-            <p className="text-white font-bold text-sm">Kamva AI</p>
+            <p className="text-white font-bold text-sm">Ask about Kamva</p>
             <p className="text-xs flex items-center gap-1" style={{ color:'#4ade80' }}>
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse"/>
-              Online · Full-Stack Developer · JHB 🇿🇦
+              Online · Johannesburg 🇿🇦
             </p>
           </div>
           {/* Decorative dots */}
@@ -378,7 +251,7 @@ const Hero = () => {
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Ask me about Kamva's skills, projects, experience..."
+            placeholder="Ask something about Kamva..."
             className="flex-1 resize-none text-sm text-white placeholder-gray-500 bg-transparent outline-none leading-relaxed"
             style={{
               background:'rgba(255,255,255,0.05)',
@@ -405,7 +278,7 @@ const Hero = () => {
         transition={{ delay:1.5, duration:0.5 }}
         className="mt-5 flex flex-wrap justify-center gap-2 max-w-2xl"
       >
-        {['What skills do you have?','Tell me about your projects','Where did you study?','How can I hire you?'].map(q => (
+        {['What does he work with?','Show me his projects','Where did he study?','How do I hire him?'].map(q => (
           <button
             key={q}
             onClick={() => { setInput(q); }}

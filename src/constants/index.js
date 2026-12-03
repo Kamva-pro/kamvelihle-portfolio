@@ -42,6 +42,8 @@ import {
   casgroup,
   piano,
   vivaro,
+  sinoluvo,
+  educonnect,
 } from "../assets";
 
 export const navLinks = [
@@ -92,6 +94,19 @@ const technologies = [
 ];
 
 const projects = [
+  {
+    id: "sinoluvo-consulting",
+    name: "Sinoluvo Consulting",
+    description: "Website for a black-owned employee wellness company that supports workplaces across South Africa.",
+    longDescription: "Sinoluvo Consulting is a 100% black-owned company that looks after employee health and wellness. They run a 24/7 counselling line and offer trauma support, workplace programmes and training across South Africa. I designed the site in plain HTML, CSS and JavaScript first. Then I turned it into a custom WordPress theme so the client can update it themselves. It keeps the same look, the logo intro, the page transitions, the gallery and the contact form.",
+    goal: "Make the services easy to understand and make it simple for a company to book a consultation.",
+    techStack: ["WordPress", "PHP", "HTML", "CSS", "JavaScript"],
+    tags: [{ name: "wordpress #php #html #css #javascript", color: "blue-text-gradient" }],
+    image: sinoluvo,
+    link: "https://sinoluvoconsulting.co.za",
+    year: "2026",
+    category: "WordPress",
+  },
   // {
   //   id: "mate-bets",
   //   name: "Mate Bets",
@@ -109,9 +124,9 @@ const projects = [
   {
     id: "piano-studio",
     name: "Piano Studio",
-    description: "A virtual piano you can play right in your browser, with guided song tutorials.",
-    longDescription: "Piano Studio is an interactive in-browser piano app built for fun and learning. Play freely across multiple octaves using your keyboard, or switch to Tutorial Mode to follow along with guided lessons for popular songs. Features include real-time visual coaching, fast-combo detection, adjustable tempo, multiple instrument sounds, and an animated wave-canvas background — all crafted as a single-page vanilla JS experience.",
-    goal: "Build a fully playable, browser-based instrument that is fun to use and doubles as a music learning tool — complete with guided tutorials for popular songs.",
+    description: "A piano you can play in your browser. It can also teach you songs key by key.",
+    longDescription: "I built Piano Studio because I wanted to learn a few songs without buying a keyboard. You play it with your computer keys across a full 88-key piano. Pick a song and it shows you which key to press next, or press Watch and it plays the song for you. You can change the tempo and the sound, and import your own MIDI files. It is all plain JavaScript and the Web Audio API.",
+    goal: "Make something fun to play that also helps you learn real songs.",
     techStack: ["HTML", "CSS", "JavaScript", "Web Audio API"],
     tags: [{ name: "html #css #javascript #web-audio-api", color: "blue-text-gradient" }],
     image: piano,
@@ -122,9 +137,9 @@ const projects = [
   {
     id: "vivaro",
     name: "Vivaro",
-    description: "AI-powered platform mapping schools & healthcare access gaps across South African communities.",
-    longDescription: "Vivaro is an AI-powered civic tech platform that proactively maps and analyzes the distribution of schools and healthcare facilities across South African communities. It identifies underserved regions where essential services are lacking and provides data-driven insights to guide equitable resource allocation — giving policymakers and NGOs a clear picture of where to act.",
-    goal: "Leverage AI and geospatial data to expose service deserts in South Africa, enabling evidence-based decisions for equitable resource distribution.",
+    description: "Maps which South African communities are far from a school or a clinic.",
+    longDescription: "Vivaro looks at where schools and clinics are in South Africa and finds the communities that are more than 10 km from either. It covers over 2,000 settlements. You can search any area, see it on the map and check street-level imagery. It also suggests where a new school or clinic would help the most people. The idea is to give government and NGOs a clear list of where to start.",
+    goal: "Show clearly which communities are missing schools and clinics so the money goes where it is needed.",
     techStack: ["React", "TypeScript", "AI/ML", "Geospatial APIs"],
     tags: [{ name: "react #typescript #ai #geospatial", color: "blue-text-gradient" }],
     image: vivaro,
@@ -135,8 +150,8 @@ const projects = [
   {
     id: "casgroup",
     name: "Central Air Solutions",
-    description: "A professional business website",
-    longDescription: "Central Air Solutions (CAS) is an authorized BAOFN distributor supplying, installing, and servicing industrial air compressor systems across South Africa's industrial, agricultural, and mining sectors.",
+    description: "Business website for a supplier of industrial air compressors.",
+    longDescription: "Central Air Solutions is an authorised BAOFN distributor. They supply, install and service compressed air systems for mines, farms and factories in the Northern Cape and nearby provinces. I built the site to show their product range clearly and get visitors to request a quote.",
     // goal: "Build a full-stack real-time betting platform demonstrating skills in authentication, database management, WebSocket events, and complex React state management.",
     techStack: ["typescript"],
     tags: [{ name: "typescript", color: "blue-text-gradient" }],
@@ -148,12 +163,12 @@ const projects = [
   {
     id: "educonnect",
     name: "EduConnect",
-    description: "A communication platform bridging the gap between schools and parents.",
-    longDescription: "EduConnect is a dedicated platform designed to streamline communication between educational institutions and parents. It provides a centralized hub for announcements, academic progress tracking, and direct messaging, ensuring parents remain engaged and informed about their children's school life.",
-    goal: "Facilitate seamless, instantaneous communication between schools and parents, fostering a collaborative educational environment.",
+    description: "Helps schools send email, SMS and social posts to parents from one place.",
+    longDescription: "Schools usually reach parents through a mix of WhatsApp groups, emails and letters. EduConnect puts that in one place. Staff sign in with Google, upload their contacts and send newsletters, SMS alerts and Facebook posts from one dashboard.",
+    goal: "Make it quick for a school to get a message to every parent.",
     techStack: ["React", "Node.js", "Express", "MongoDB"],
     tags: [{ name: "react #nodejs #mongodb #express", color: "blue-text-gradient" }],
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: educonnect,
     link: "https://educonnect.africa",
     year: "2026",
     category: "Full-Stack",

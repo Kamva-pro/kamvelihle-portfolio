@@ -7,6 +7,7 @@ const CATEGORY_COLORS = {
   "Full-Stack": { bg: "rgba(145,94,255,0.15)", text: "#c4b5fd", border: "rgba(145,94,255,0.4)" },
   "Web":        { bg: "rgba(59,130,246,0.15)",  text: "#93c5fd", border: "rgba(59,130,246,0.4)" },
   "Mobile":     { bg: "rgba(16,185,129,0.15)",  text: "#6ee7b7", border: "rgba(16,185,129,0.4)" },
+  "WordPress":  { bg: "rgba(244,114,182,0.15)", text: "#f9a8d4", border: "rgba(244,114,182,0.4)" },
 };
 
 const ProjectDetails = () => {

@@ -11,6 +11,7 @@ const CATEGORY_COLOR = {
   "Web":        "#3b82f6",
   "Mobile":     "#10b981",
   "TypeScript": "#38bdf8",
+  "WordPress":  "#f472b6",
 };
 
 const ProjectCard = ({index, name, description, tags, image, link, category, year}) => {
@@ -38,10 +39,10 @@ const ProjectCard = ({index, name, description, tags, image, link, category, yea
           {/* Category badge */}
           {category && (
             <span
-              className="absolute top-3 left-3 px-2 py-1 rounded-lg text-xs font-bold"
+              className="absolute top-3 left-3 px-2 py-1 rounded-lg text-xs font-bold backdrop-blur-sm"
               style={{
-                background: `${CATEGORY_COLOR[category] || '#915eff'}25`,
-                border: `1px solid ${CATEGORY_COLOR[category] || '#915eff'}55`,
+                background: 'rgba(10,10,25,0.8)',
+                border: `1px solid ${CATEGORY_COLOR[category] || '#915eff'}88`,
                 color: CATEGORY_COLOR[category] || '#915eff'
               }}
             >
@@ -51,7 +52,7 @@ const ProjectCard = ({index, name, description, tags, image, link, category, yea
 
           {/* Year badge */}
           {year && (
-            <span className="absolute top-3 right-3 px-2 py-1 rounded-lg text-xs font-bold" style={{ background: 'rgba(0,0,0,0.5)', color: '#94a3b8' }}>
+            <span className="absolute top-3 right-3 px-2 py-1 rounded-lg text-xs font-bold" style={{ background: "rgba(10,10,25,0.8)", color: "#cbd5e1" }}>
               {year}
             </span>
           )}
@@ -95,7 +96,7 @@ const Works = () => {
           variants={fadeIn('', '', 0.1, 1)}
           className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
         >
-          A mix of things I've built — for clients, for fun, and to solve real problems. Each one is live. Click to explore.
+          Some client work, some side projects. They're all live, so click one to have a look.
         </motion.p>
 
       {/* Cards */}
