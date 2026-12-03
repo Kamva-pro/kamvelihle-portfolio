@@ -1,4 +1,4 @@
-import{r as Ne,g as kg}from"./index-5264b342.js";/**
+import{r as Ne,g as kg}from"./index-d81f5112.js";/**
  * @license
  * Copyright 2010-2023 Three.js Authors
  * SPDX-License-Identifier: MIT

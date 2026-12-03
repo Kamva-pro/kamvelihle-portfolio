@@ -1,4 +1,4 @@
-import{j as s,F as i,m as n,b as e,d}from"./index-5264b342.js";import{_ as c}from"./tilt-e9f82f28.js";import{s as r}from"./styles-bea25d13.js";import{S as m,t as p,f as l}from"./SectionWrapper-0a99bd00.js";const x=({index:a,title:t,icon:o})=>e(c,{className:"xs:w-[250px] w-full",children:e(n.div,{variants:l("right","spring",.5*a,.75),className:`w-full green-pink-gradient 
+import{j as s,F as i,m as n,b as e,d}from"./index-d81f5112.js";import{_ as c}from"./tilt-11bbaf7d.js";import{s as r}from"./styles-bea25d13.js";import{S as m,t as p,f as l}from"./SectionWrapper-9bf110fe.js";const x=({index:a,title:t,icon:o})=>e(c,{className:"xs:w-[250px] w-full",children:e(n.div,{variants:l("right","spring",.5*a,.75),className:`w-full green-pink-gradient 
       p-[1px] rounded-[20px] shadow-card`,children:s("div",{options:{max:45,scale:1,speed:450},className:`bg-tertiary rounded-[20px] 
         py-5 px-12 min-h-[280px] flex
         justify-evenly items-center flex-col`,children:[e("img",{src:o,alt:t,className:"w-16 h-16 object-contain"}),e("h3",{className:`text-white text-[20px] 
