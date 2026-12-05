@@ -103,7 +103,7 @@ const projects = [
     techStack: ["WordPress", "PHP", "HTML", "CSS", "JavaScript"],
     tags: [{ name: "wordpress #php #html #css #javascript", color: "blue-text-gradient" }],
     image: sinoluvo,
-    link: "https://sinoluvoconsulting.co.za",
+    link: "https://kamva-pro.github.io/Sinoluvo-Consulting/",
     year: "2026",
     category: "WordPress",
   },
